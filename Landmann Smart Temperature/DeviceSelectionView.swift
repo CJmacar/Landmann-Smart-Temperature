@@ -19,7 +19,7 @@ struct DeviceSelectionView: View {
             .navigationTitle("Select Device")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Cancel") {
                         isMenuOpen = false
                     }

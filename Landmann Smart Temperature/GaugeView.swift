@@ -2,47 +2,46 @@ import SwiftUI
 
 struct ThermoGaugeStyle: GaugeStyle {
     private var purpleGradient = LinearGradient(gradient: Gradient(colors: [ Color(red: 207/255, green: 150/255, blue: 207/255), Color(red: 107/255, green: 116/255, blue: 179/255) ]), startPoint: .trailing, endPoint: .leading)
- 
+
     func makeBody(configuration: Configuration) -> some View {
-        ZStack {
- 
-            Circle()
-                .foregroundColor(Color(.systemGray6))
- 
-            Circle()
-                .trim(from: 0, to: 0.75 * configuration.value)
-                .stroke(purpleGradient, lineWidth: 20)
-                .rotationEffect(.degrees(135))
- 
-            Circle()
-                .trim(from: 0, to: 0.75)
-                .stroke(Color.black, style: StrokeStyle(lineWidth: 10, lineCap: .butt, lineJoin: .round, dash: [1, 34], dashPhase: 0.0))
-                .rotationEffect(.degrees(135))
- 
-            VStack {
-                configuration.currentValueLabel
-                    .font(.system(size: 80, weight: .bold, design: .rounded))
-                    .foregroundColor(.gray)
-                Text("DegC")
-                    .font(.system(.body, design: .rounded))
-                    .bold()
-                    .foregroundColor(.gray)
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            ZStack {
+                Circle()
+                    .foregroundColor(Color(.systemGray6))
+
+                Circle()
+                    .trim(from: 0, to: 0.75 * configuration.value)
+                    .stroke(purpleGradient, lineWidth: max(12, side * 0.07))
+                    .rotationEffect(.degrees(135))
+
+                Circle()
+                    .trim(from: 0, to: 0.75)
+                    .stroke(Color.black, style: StrokeStyle(lineWidth: max(6, side * 0.035), lineCap: .butt, lineJoin: .round, dash: [1, 34], dashPhase: 0.0))
+                    .rotationEffect(.degrees(135))
+
+                VStack(spacing: 4) {
+                    configuration.currentValueLabel
+                        .font(.system(size: side * 0.26, weight: .bold, design: .rounded))
+                        .foregroundColor(.gray)
+                    Text("DegC")
+                        .font(.system(.body, design: .rounded))
+                        .bold()
+                        .foregroundColor(.gray)
+                }
             }
- 
+            .frame(width: side, height: side)
+            .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
-        .frame(width: 300, height: 300)
- 
+        .aspectRatio(1, contentMode: .fit)
     }
- 
 }
 
 struct GaugeView: View {
     var current: Float
-   // @Binding var threshold: Float
     var color: Color
-   // var title: String
     let gradient = Gradient(colors: [.green, .yellow, .orange, .red])
-    
+
     @State var minValue: Float
     @State var maxValue: Float
 
@@ -85,4 +84,3 @@ struct ThresholdMark: View {
         color: .red, minValue: -10, maxValue: 120
         )
 }
-
